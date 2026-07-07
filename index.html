@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crestwood Academy — Where Curiosity Becomes Character</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1F4B3F;
+    --forest-deep:#153931;
+    --forest-light:#2E6B57;
+    --gold:#D4A24C;
+    --gold-deep:#B9832F;
+    --brick:#B5533C;
+    --brick-deep:#98422F;
+    --paper:#F5F6EF;
+    --paper-raised:#FFFFFF;
+    --ink:#1E2B24;
+    --ink-soft:#425044;
+    --slate:#66756A;
+    --line:#DDE1D5;
+    --font-display:'Fraunces', serif;
+    --font-body:'Public Sans', sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:var(--font-body); background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; color:var(--ink); font-weight:600;}
+  p{margin:0;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--gold); color:var(--forest-deep);}
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; }
+
+  .wrap{ max-width:1220px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+
+  /* ---------------- Nav ---------------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(245,246,239,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1220px; margin:0 auto;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo-name{ font-family:var(--font-display); font-weight:700; font-size:19px; color:var(--forest-deep); line-height:1.1;}
+  .logo-name span{ display:block; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; color:var(--gold-deep); text-transform:uppercase; margin-top:2px;}
+  .nav-links{ display:flex; gap:30px; align-items:center; }
+  .nav-links a{ font-size:14px; font-weight:600; color:var(--ink-soft); transition:color .15s; }
+  .nav-links a:hover{ color:var(--forest-deep); }
+  .nav-cta{
+    background:var(--forest); color:#fff !important; padding:10px 20px; border-radius:100px;
+    font-weight:700 !important; font-size:13.5px !important;
+  }
+  .nav-cta:hover{ background:var(--forest-deep); }
+  .nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+
+  /* ---------------- Hero ---------------- */
+  .hero{
+    background:var(--forest);
+    color:#fff;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(212,162,76,0.16), transparent 45%),
+      radial-gradient(circle at 100% 90%, rgba(181,83,60,0.18), transparent 40%);
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.05fr 0.95fr; align-items:center; gap:40px;
+    padding:78px 32px 60px; max-width:1220px; margin:0 auto; position:relative; z-index:2;
+  }
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);
+    padding:7px 14px; border-radius:100px; font-family:var(--font-mono); font-size:11.5px;
+    letter-spacing:.06em; color:var(--gold); margin-bottom:22px;
+  }
+  .eyebrow-pill svg{ flex-shrink:0; }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 54px); line-height:1.06; color:#fff; letter-spacing:-0.01em;
+  }
+  .hero h1 em{ font-style:italic; color:var(--gold); font-weight:500; }
+  .hero p.lede{
+    margin-top:20px; font-size:16.5px; line-height:1.65; color:rgba(255,255,255,0.78); max-width:46ch;
+  }
+  .hero-ctas{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:100px;
+    font-weight:700; font-size:14.5px; cursor:pointer; border:1px solid transparent; transition:transform .12s, background .15s, box-shadow .15s;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn-gold{ background:var(--gold); color:var(--forest-deep); }
+  .btn-gold:hover{ background:#e3b062; box-shadow:0 8px 22px rgba(212,162,76,0.3); }
+  .btn-outline-light{ background:transparent; color:#fff; border-color:rgba(255,255,255,0.35); }
+  .btn-outline-light:hover{ background:rgba(255,255,255,0.08); }
+  .btn-forest{ background:var(--forest); color:#fff; }
+  .btn-forest:hover{ background:var(--forest-deep); }
+
+  .hero-trust{ display:flex; gap:28px; margin-top:38px; flex-wrap:wrap; }
+  .hero-trust .t{ }
+  .hero-trust .t strong{ display:block; font-family:var(--font-mono); font-size:22px; color:#fff; }
+  .hero-trust .t span{ font-size:11.5px; color:rgba(255,255,255,0.6); letter-spacing:.03em; }
+
+  /* Hero illustration: campus scene built from shapes */
+  .hero-art{ position:relative; z-index:2; }
+  .hero-art svg{ width:100%; height:auto; }
+
+  /* ---------------- Stats strip ---------------- */
+  .stats-strip{ background:var(--paper-raised); border-bottom:1px solid var(--line); }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    max-width:1220px; margin:0 auto; padding:0 32px;
+  }
+  .stat-block{
+    padding:34px 20px; text-align:center; border-right:1px solid var(--line);
+  }
+  .stat-block:last-child{ border-right:none; }
+  .stat-block strong{
+    display:block; font-family:var(--font-mono); font-size:34px; color:var(--forest-deep); font-weight:700;
+  }
+  .stat-block span{ font-size:12.5px; color:var(--slate); letter-spacing:.03em; margin-top:6px; display:block; }
+
+  /* ---------------- Section shared ---------------- */
+  .section{ padding:88px 0; }
+  .section-head{ max-width:640px; margin-bottom:48px; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--brick); margin-bottom:12px; display:block; font-weight:700;
+  }
+  .section-head h2{ font-size:clamp(26px,3.4vw,38px); line-height:1.15; }
+  .section-head p{ margin-top:14px; font-size:15.5px; color:var(--slate); line-height:1.65; }
+
+  /* ---------------- About ---------------- */
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; }
+  .about-art{ position:relative; }
+  .about-art svg{ width:100%; height:auto; border-radius:20px; }
+  .about-badge{
+    position:absolute; bottom:-18px; left:-18px; background:var(--gold);
+    color:var(--forest-deep); padding:16px 20px; border-radius:14px; box-shadow:0 12px 28px rgba(0,0,0,0.12);
+    font-family:var(--font-display); font-weight:700; font-size:14px; max-width:200px; line-height:1.35;
+  }
+  .about-text p{ font-size:15.5px; line-height:1.75; color:var(--ink-soft); margin-bottom:16px; }
+  .about-list{ display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; margin-top:24px; }
+  .about-list li{ list-style:none; display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--ink-soft); font-weight:600; }
+  .about-list svg{ flex-shrink:0; color:var(--forest); margin-top:2px; }
+
+  /* ---------------- Program cards ---------------- */
+  .programs-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:22px; }
+  .program-card{
+    background:var(--paper-raised); border-radius:18px; padding:30px 26px; border:1px solid var(--line);
+    transition:transform .2s ease, box-shadow .2s ease; position:relative; overflow:hidden;
+  }
+  .program-card:hover{ transform:translateY(-5px); box-shadow:0 16px 34px rgba(31,75,63,0.12); }
+  .program-icon{
+    width:52px; height:52px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+    background:var(--forest); color:var(--gold); margin-bottom:20px;
+  }
+  .program-card:nth-child(2) .program-icon{ background:var(--brick); color:#fff; }
+  .program-card:nth-child(3) .program-icon{ background:var(--gold); color:var(--forest-deep); }
+  .program-card:nth-child(4) .program-icon{ background:var(--forest-light); color:#fff; }
+  .program-card h3{ font-size:18px; margin-bottom:10px; }
+  .program-card p{ font-size:13.8px; color:var(--slate); line-height:1.6; margin-bottom:18px; }
+  .program-card .link{
+    font-size:13px; font-weight:700; color:var(--forest-deep); display:inline-flex; align-items:center; gap:6px;
+  }
+  .program-card .link svg{ transition:transform .15s; }
+  .program-card:hover .link svg{ transform:translateX(3px); }
+
+  /* ---------------- Campus life gallery ---------------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-template-rows:repeat(2, 200px);
+    gap:16px;
+  }
+  .gallery-item{
+    border-radius:16px; overflow:hidden; position:relative; color:#fff;
+  }
+  .gallery-item svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .gallery-item .g-label{
+    position:absolute; left:16px; bottom:14px; font-family:var(--font-display); font-weight:600; font-size:15px; z-index:2;
+    text-shadow:0 2px 10px rgba(0,0,0,0.35);
+  }
+  .gallery-item.big{ grid-column:span 2; grid-row:span 2; }
+  .gallery-item.tall{ grid-row:span 2; }
+
+  /* ---------------- Why us ---------------- */
+  .why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
+  .why-item{ text-align:left; }
+  .why-icon{
+    width:46px; height:46px; border-radius:50%; background:var(--sage,#E7EFE8); display:flex; align-items:center; justify-content:center;
+    color:var(--forest); margin-bottom:16px; border:1.5px solid var(--forest-light);
+  }
+  .why-item h4{ font-size:16px; margin-bottom:8px; }
+  .why-item p{ font-size:13.5px; color:var(--slate); line-height:1.6; }
+
+  /* ---------------- Testimonials ---------------- */
+  .testimonial-section{ background:var(--forest-deep); color:#fff; }
+  .testimonial-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .t-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:26px;
+  }
+  .t-stars{ color:var(--gold); font-size:14px; letter-spacing:2px; margin-bottom:16px; }
+  .t-card p.quote{ font-size:14.5px; line-height:1.7; color:rgba(255,255,255,0.86); margin-bottom:20px; }
+  .t-person{ display:flex; align-items:center; gap:12px; }
+  .t-avatar{
+    width:38px; height:38px; border-radius:50%; background:var(--gold); color:var(--forest-deep);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:12.5px;
+  }
+  .t-person strong{ display:block; font-size:13.5px; }
+  .t-person span{ font-size:11.5px; color:rgba(255,255,255,0.55); }
+
+  /* ---------------- CTA banner ---------------- */
+  .cta-banner{
+    background:var(--gold);
+    border-radius:26px;
+    padding:56px 50px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;
+    position:relative; overflow:hidden;
+  }
+  .cta-banner::before{
+    content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%;
+    background:rgba(255,255,255,0.18);
+  }
+  .cta-banner h2{ font-size:clamp(24px,3vw,32px); color:var(--forest-deep); position:relative; z-index:1; max-width:480px; }
+  .cta-banner p{ margin-top:10px; color:rgba(30,60,49,0.75); font-size:14.5px; position:relative; z-index:1; }
+  .cta-actions{ display:flex; gap:12px; position:relative; z-index:1; flex-wrap:wrap; }
+
+  /* ---------------- Footer ---------------- */
+  footer{ background:var(--forest-deep); color:rgba(255,255,255,0.7); padding-top:64px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:44px; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .footer-brand .logo-name{ color:#fff; }
+  .footer-brand .logo-name span{ color:var(--gold); }
+  .footer-brand p{ font-size:13.5px; margin-top:14px; line-height:1.6; max-width:32ch; color:rgba(255,255,255,0.55); }
+  .footer-col h5{ font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:16px; }
+  .footer-col a, .footer-col p{ display:block; font-size:13.5px; margin-bottom:11px; color:rgba(255,255,255,0.72); }
+  .footer-col a:hover{ color:var(--gold); }
+  .footer-social{ display:flex; gap:10px; margin-top:6px; }
+  .footer-social a{
+    width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center;
+  }
+  .footer-social a:hover{ background:rgba(255,255,255,0.1); }
+  .footer-bottom{ display:flex; justify-content:space-between; padding:22px 0; font-size:12.5px; color:rgba(255,255,255,0.4); flex-wrap:wrap; gap:10px; }
+
+  /* ---------------- Responsive ---------------- */
+  @media (max-width: 1080px){
+    .programs-grid{ grid-template-columns:repeat(2,1fr); }
+    .why-grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(3,180px); }
+    .gallery-item.big{ grid-column:span 2; grid-row:span 1; }
+    .testimonial-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:flex; }
+    .hero-inner{ grid-template-columns:1fr; padding-top:50px; }
+    .hero-art{ order:-1; max-width:340px; margin:0 auto; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); }
+    .stat-block{ border-bottom:1px solid var(--line); }
+    .stat-block:nth-child(odd){ border-right:1px solid var(--line); }
+    .stat-block:nth-child(even){ border-right:none; }
+    .about-grid{ grid-template-columns:1fr; }
+    .about-list{ grid-template-columns:1fr; }
+    .cta-banner{ flex-direction:column; align-items:flex-start; text-align:left; }
+  }
+
+  @media (max-width: 600px){
+    .wrap, .nav-inner{ padding-left:20px; padding-right:20px; }
+    .section{ padding:60px 0; }
+    .programs-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:1fr; grid-template-rows:repeat(6,170px); }
+    .gallery-item.big, .gallery-item.tall{ grid-column:span 1; grid-row:span 1; }
+    .footer-grid{ grid-template-columns:1fr; gap:30px; }
+    .hero-ctas .btn{ width:100%; justify-content:center; }
+    .cta-banner{ padding:38px 26px; }
+  }
+
+  /* mobile nav drawer */
+  .mobile-drawer{
+    display:none; position:fixed; inset:0; z-index:200; background:var(--forest-deep);
+    padding:26px 28px; flex-direction:column; gap:6px;
+  }
+  .mobile-drawer.open{ display:flex; }
+  .mobile-drawer a{ color:#fff; font-size:19px; font-family:var(--font-display); font-weight:600; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .mobile-drawer .close-drawer{ align-self:flex-end; background:none; border:none; color:#fff; cursor:pointer; margin-bottom:10px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition-duration:.001s !important; animation-duration:.001s !important; } }
+
+  /* ---------------- Contact / Get in touch section ---------------- */
+  .contact-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:40px; align-items:flex-start; }
+  .contact-info-card{
+    background:var(--forest); color:#fff; border-radius:20px; padding:36px 30px;
+  }
+  .contact-info-card h3{ color:#fff; font-size:20px; margin-bottom:10px; }
+  .contact-info-card > p{ font-size:14px; color:rgba(255,255,255,0.7); line-height:1.6; margin-bottom:26px; }
+  .contact-info-row{ display:flex; gap:14px; padding:16px 0; border-top:1px solid rgba(255,255,255,0.14); }
+  .contact-info-row:first-of-type{ border-top:none; }
+  .contact-info-row .ci-icon{
+    width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--gold);
+  }
+  .contact-info-row strong{ display:block; font-size:13.5px; }
+  .contact-info-row span{ font-size:12.5px; color:rgba(255,255,255,0.65); }
+
+  .form-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:20px; padding:36px 34px;
+  }
+  .form-card h3{ font-size:20px; margin-bottom:6px; }
+  .form-card .form-sub{ font-size:13.5px; color:var(--slate); margin-bottom:24px; display:block; }
+  .field-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field{ display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{ font-size:12.5px; font-weight:700; color:var(--ink-soft); }
+  .field .req{ color:var(--brick); }
+  .field input, .field select, .field textarea{
+    padding:11px 14px; border-radius:9px; border:1.5px solid var(--line); background:var(--paper);
+    font-family:var(--font-body); font-size:14px; color:var(--ink); width:100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--forest-light); background:#fff;
+  }
+  .field textarea{ resize:vertical; min-height:88px; }
+  .field.error input, .field.error select, .field.error textarea{ border-color:var(--brick); }
+  .field .error-msg{ font-size:12px; color:var(--brick); display:none; }
+  .field.error .error-msg{ display:block; }
+  .form-submit-row{ display:flex; align-items:center; gap:16px; margin-top:6px; flex-wrap:wrap; }
+  .form-note{ font-size:12px; color:var(--slate); }
+
+  /* ---------------- Newsletter (footer) ---------------- */
+  .newsletter-form{ display:flex; gap:8px; margin-top:18px; max-width:320px; }
+  .newsletter-form input{
+    flex:1; padding:11px 14px; border-radius:9px; border:1px solid rgba(255,255,255,0.2);
+    background:rgba(255,255,255,0.08); color:#fff; font-size:13.5px;
+  }
+  .newsletter-form input::placeholder{ color:rgba(255,255,255,0.45); }
+  .newsletter-form button{
+    background:var(--gold); color:var(--forest-deep); border:none; border-radius:9px; padding:0 16px;
+    font-weight:700; cursor:pointer; font-size:13px; flex-shrink:0;
+  }
+  .newsletter-form button:hover{ background:#e3b062; }
+  .newsletter-note{ font-size:11.5px; color:rgba(255,255,255,0.4); margin-top:8px; }
+
+  /* ---------------- Modals ---------------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(21,57,49,0.55); z-index:300;
+    display:none; align-items:center; justify-content:center; padding:20px;
+    backdrop-filter:blur(3px);
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--paper-raised); border-radius:20px; width:100%; max-width:560px;
+    max-height:90vh; overflow-y:auto; padding:34px 32px 28px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.3);
+    animation:modalPop .18s ease;
+  }
+  @keyframes modalPop{ from{opacity:0; transform:translateY(12px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .modal-box-head{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:6px; }
+  .modal-box-head h3{ font-size:22px; }
+  .modal-box-head p{ font-size:13.5px; color:var(--slate); margin-top:6px; }
+  .modal-close-btn{
+    background:none; border:none; cursor:pointer; color:var(--slate); width:32px; height:32px;
+    border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .modal-close-btn:hover{ background:var(--paper); color:var(--ink); }
+  .modal-box form{ margin-top:20px; }
+
+  /* ---------------- Toast ---------------- */
+  .site-toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%);
+    background:var(--forest-deep); color:#fff; padding:14px 22px; border-radius:11px;
+    font-size:13.5px; font-weight:600; box-shadow:0 14px 34px rgba(0,0,0,0.28);
+    z-index:400; display:flex; align-items:center; gap:10px; max-width:90vw;
+    animation:toastIn .2s ease, toastOut .2s ease 3.2s forwards;
+  }
+  @keyframes toastIn{ from{opacity:0; transform:translate(-50%,10px);} to{opacity:1; transform:translate(-50%,0);} }
+  @keyframes toastOut{ to{opacity:0; transform:translate(-50%,10px);} }
+
+  @media (max-width:860px){
+    .contact-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:600px){
+    .field-grid{ grid-template-columns:1fr; }
+    .form-card{ padding:26px 20px; }
+    .modal-box{ padding:26px 20px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" fill="#1F4B3F" stroke="#D4A24C" stroke-width="1.5"/>
+        <path d="M20 10l9 4.5v6c0 6-4 10-9 11.5-5-1.5-9-5.5-9-11.5v-6L20 10z" fill="#D4A24C"/>
+        <path d="M20 15l3 6h-6l3-6z" fill="#1F4B3F"/>
+      </svg>
+      <div class="logo-name">Crestwood Academy<span>Est. 1962</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#campus">Campus Life</a>
+      <a href="#testimonials">Community</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="nav-cta" onclick="openModal('applyModal'); return false;">Apply Now</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1F4B3F" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="close-drawer" id="closeDrawer" aria-label="Close menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a href="#about">About</a>
+  <a href="#academics">Academics</a>
+  <a href="#campus">Campus Life</a>
+  <a href="#testimonials">Community</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 6.6L21 10l-5 4.4L17.4 21 12 17.5 6.6 21 8 14.4 3 10l6.4-1.4L12 2z" fill="currentColor"/></svg>
+        Admissions open for Fall 2026
+      </span>
+      <h1>Where curiosity<br>becomes <em>character.</em></h1>
+      <p class="lede">Crestwood Academy is a K–12 community built on small classrooms, big ideas, and teachers who know every student by name — not just their grade.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-gold" onclick="openModal('tourModal'); return false;">
+          Schedule a visit
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#academics" class="btn btn-outline-light">Explore programs</a>
+      </div>
+      <div class="hero-trust">
+        <div class="t"><strong>1,240+</strong><span>Students enrolled</span></div>
+        <div class="t"><strong>98%</strong><span>Graduate on time</span></div>
+        <div class="t"><strong>12:1</strong><span>Student–teacher ratio</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="240" cy="380" rx="200" ry="24" fill="rgba(0,0,0,0.18)"/>
+        <rect x="90" y="150" width="300" height="200" rx="10" fill="#2E6B57"/>
+        <rect x="90" y="150" width="300" height="26" fill="#153931"/>
+        <polygon points="90,150 240,70 390,150" fill="#D4A24C"/>
+        <rect x="215" y="90" width="50" height="60" fill="#153931"/>
+        <rect x="120" y="200" width="44" height="54" rx="4" fill="#F5F6EF"/>
+        <rect x="185" y="200" width="44" height="54" rx="4" fill="#F5F6EF"/>
+        <rect x="250" y="200" width="44" height="54" rx="4" fill="#F5F6EF"/>
+        <rect x="315" y="200" width="44" height="54" rx="4" fill="#F5F6EF"/>
+        <rect x="120" y="278" width="44" height="54" rx="4" fill="#F5F6EF"/>
+        <rect x="315" y="278" width="44" height="54" rx="4" fill="#F5F6EF"/>
+        <rect x="205" y="278" width="70" height="70" rx="4" fill="#B5533C"/>
+        <rect x="60" y="330" width="360" height="20" rx="4" fill="#153931"/>
+        <circle cx="410" cy="90" r="30" fill="#D4A24C" opacity="0.9"/>
+        <circle cx="50" cy="120" r="18" fill="#B5533C" opacity="0.85"/>
+        <g>
+          <circle cx="150" cy="365" r="12" fill="#D4A24C"/>
+          <rect x="140" y="378" width="20" height="26" rx="6" fill="#D4A24C"/>
+        </g>
+        <g>
+          <circle cx="330" cy="365" r="12" fill="#F5F6EF"/>
+          <rect x="320" y="378" width="20" height="26" rx="6" fill="#F5F6EF"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS STRIP ================= -->
+<section class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-block"><strong>1,240</strong><span>Students</span></div>
+    <div class="stat-block"><strong>96</strong><span>Faculty & staff</span></div>
+    <div class="stat-block"><strong>34</strong><span>Clubs & teams</span></div>
+    <div class="stat-block"><strong>62</strong><span>Years of legacy</span></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-art">
+      <svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="460" rx="20" fill="#E7EFE8"/>
+        <rect x="40" y="60" width="320" height="220" rx="14" fill="#1F4B3F"/>
+        <circle cx="200" cy="170" r="60" fill="#D4A24C"/>
+        <path d="M170 175l20 20 40-45" stroke="#153931" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="70" y="230" width="70" height="30" rx="6" fill="#F5F6EF"/>
+        <rect x="260" y="230" width="70" height="30" rx="6" fill="#F5F6EF"/>
+        <rect x="60" y="320" width="280" height="90" rx="12" fill="#B5533C"/>
+        <rect x="80" y="340" width="60" height="12" rx="6" fill="rgba(255,255,255,0.8)"/>
+        <rect x="80" y="362" width="180" height="10" rx="5" fill="rgba(255,255,255,0.55)"/>
+        <rect x="80" y="380" width="140" height="10" rx="5" fill="rgba(255,255,255,0.4)"/>
+      </svg>
+      <div class="about-badge">62 years of shaping curious minds</div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">Our story</span>
+      <h2 style="font-size:clamp(24px,3vw,34px); margin-bottom:18px;">A school built around the student, not the schedule.</h2>
+      <p>Since 1962, Crestwood has grown from a single classroom on Maple Street to a full K–12 campus — but the founding idea hasn't changed: every child learns differently, and a great school bends to meet them.</p>
+      <p>Our teachers design around curiosity first, test scores second. The result is a community where students arrive early, stay late, and leave ready for whatever comes next.</p>
+      <ul class="about-list">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Project-based curriculum</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Certified, resident faculty</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> On-campus counseling</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> STEM & arts labs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACADEMICS ================= -->
+<section class="section" id="academics" style="background:var(--paper-raised); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Academics</span>
+      <h2>A program for every stage of growth</h2>
+      <p>From first storybooks to final theses — four divisions, one continuous journey.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Early Years</h3>
+        <p>Play-based learning for ages 4–7, building language, number sense, and confidence.</p>
+        <a href="#" class="link">Learn more <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12l9-5 9 5-9 5-9-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14v4c0 1 2 2 5 2s5-1 5-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Middle School</h3>
+        <p>Grades 5–8 explore project-based science, writing, and their first electives.</p>
+        <a href="#" class="link">Learn more <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h16" stroke="currentColor" stroke-width="1.8"/><path d="M9 4v5" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h3>High School</h3>
+        <p>Grades 9–12 with AP tracks, capstone research, and dedicated college counseling.</p>
+        <a href="#" class="link">Learn more <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>STEM & Arts</h3>
+        <p>Robotics, design studio, and performing arts open to every division, every week.</p>
+        <a href="#" class="link">Learn more <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAMPUS LIFE GALLERY ================= -->
+<section class="section" id="campus">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Campus life</span>
+      <h2>A day at Crestwood looks like this</h2>
+      <p>Labs, fields, stages, and studios — students move between all four before lunch.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item big">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="#1F4B3F"/><circle cx="320" cy="70" r="90" fill="#2E6B57"/><rect x="0" y="260" width="400" height="140" fill="#153931"/><circle cx="140" cy="300" r="40" fill="#D4A24C"/><rect x="200" y="270" width="18" height="70" rx="6" fill="#F5F6EF"/><rect x="230" y="250" width="18" height="90" rx="6" fill="#F5F6EF"/><rect x="260" y="285" width="18" height="55" rx="6" fill="#F5F6EF"/></svg>
+        <span class="g-label">Science &amp; Robotics Lab</span>
+      </div>
+      <div class="gallery-item">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#B5533C"/><rect y="140" width="300" height="60" fill="#98422F"/><circle cx="80" cy="90" r="26" fill="#F5F6EF"/><circle cx="150" cy="70" r="20" fill="#D4A24C"/><circle cx="220" cy="95" r="26" fill="#F5F6EF"/></svg>
+        <span class="g-label">Athletics</span>
+      </div>
+      <div class="gallery-item tall">
+        <svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice"><rect width="200" height="400" fill="#2E6B57"/><rect x="30" y="50" width="140" height="14" fill="#D4A24C"/><rect x="30" y="80" width="140" height="14" fill="#F5F6EF"/><rect x="30" y="110" width="140" height="14" fill="#D4A24C"/><rect x="30" y="140" width="140" height="14" fill="#F5F6EF"/><rect x="30" y="170" width="140" height="14" fill="#D4A24C"/><rect x="30" y="200" width="140" height="14" fill="#F5F6EF"/><rect x="30" y="230" width="140" height="14" fill="#D4A24C"/></svg>
+        <span class="g-label">Library</span>
+      </div>
+      <div class="gallery-item">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#D4A24C"/><path d="M0 160 L60 100 L120 150 L180 90 L240 140 L300 110 L300 200 L0 200Z" fill="#B9832F"/></svg>
+        <span class="g-label">Arts Studio</span>
+      </div>
+      <div class="gallery-item">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#153931"/><rect x="40" y="60" width="220" height="90" rx="8" fill="#2E6B57"/><circle cx="90" cy="105" r="16" fill="#D4A24C"/><circle cx="150" cy="105" r="16" fill="#D4A24C"/><circle cx="210" cy="105" r="16" fill="#D4A24C"/></svg>
+        <span class="g-label">Music Room</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="section" style="background:var(--paper-raised); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Why families choose Crestwood</span>
+      <h2>Small enough to notice, big enough to prepare you</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M15.8 14.5c2.3.3 4.2 2.3 4.2 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>12:1 student ratio</h4>
+        <p>Small class sizes mean every teacher knows each student's strengths by name.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 5-3.4 8.5-8 9.5-4.6-1-8-4.5-8-9.5V7l8-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h4>Safe, gated campus</h4>
+        <p>Round-the-clock security and a closed-campus policy for every division.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19V7a2 2 0 012-2h6l8 8v6a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 5v6h6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h4>Real college counseling</h4>
+        <p>A dedicated counselor for every 40 seniors, starting in grade 10.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2.2 0 3.7 1.3 4.5 2.5C11.3 5.3 12.8 4 15 4c4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h4>Whole-child focus</h4>
+        <p>Counseling, arts, and athletics are graded and staffed like core subjects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section testimonial-section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head center" style="max-width:560px;">
+      <span class="eyebrow" style="color:var(--gold);">Community</span>
+      <h2 style="color:#fff;">What our families say</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="quote">Our daughter went from dreading Mondays to asking for extra robotics club time. The teachers actually notice when something's off.</p>
+        <div class="t-person">
+          <div class="t-avatar">RM</div>
+          <div><strong>Rania Malik</strong><span>Parent, Grade 6</span></div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="quote">The college counseling team helped my son map out a plan two years before applications even opened. That's rare.</p>
+        <div class="t-person">
+          <div class="t-avatar">DK</div>
+          <div><strong>David Kim</strong><span>Parent, Grade 11</span></div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="quote">Class sizes here are genuinely small. My twins get individual feedback on every essay, not just a grade at the bottom.</p>
+        <div class="t-person">
+          <div class="t-avatar">FA</div>
+          <div><strong>Farah Ahmed</strong><span>Parent, Grade 4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BANNER ================= -->
+<section class="section" style="padding-top:70px; padding-bottom:30px;">
+  <div class="wrap">
+    <div class="cta-banner">
+      <div>
+        <h2>Ready to see Crestwood for yourself?</h2>
+        <p>Book a campus tour or start your application — our admissions team replies within one business day.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-forest" onclick="openModal('tourModal'); return false;">Book a campus tour</a>
+        <a href="#" class="btn btn-outline-light" style="border-color:rgba(30,60,49,0.3); color:var(--forest-deep);" onclick="openModal('applyModal'); return false;">Start application</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / GET IN TOUCH ================= -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Have a question before you apply?</h2>
+      <p>Send us a message and the admissions office will get back to you within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h3>Admissions office</h3>
+        <p>Open Monday–Friday, 8:00 AM – 4:30 PM. Walk-ins welcome during campus hours.</p>
+        <div class="contact-info-row">
+          <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2.2 0 3.7 1.3 4.5 2.5C11.3 5.3 12.8 4 15 4c4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <div><strong>Address</strong><span>142 Maple Hill Road, Crestwood, NY 10502</span></div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 6l8 7 8-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><strong>Email</strong><span>admissions@crestwoodacademy.edu</span></div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2C9.6 21 3 14.4 3 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div><strong>Phone</strong><span>(555) 014-7720</span></div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div><strong>Office hours</strong><span>Mon–Fri, 8:00 AM – 4:30 PM</span></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Send us a message</h3>
+        <span class="form-sub">All fields marked <span class="req">*</span> are required.</span>
+        <form id="contactForm" novalidate>
+          <div class="field-grid">
+            <div class="field" data-field="cName">
+              <label for="cName">Your name <span class="req">*</span></label>
+              <input type="text" id="cName" placeholder="Jordan Miles">
+              <span class="error-msg">Please enter your name.</span>
+            </div>
+            <div class="field" data-field="cEmail">
+              <label for="cEmail">Email <span class="req">*</span></label>
+              <input type="email" id="cEmail" placeholder="jordan@email.com">
+              <span class="error-msg">Please enter a valid email.</span>
+            </div>
+            <div class="field" data-field="cPhone">
+              <label for="cPhone">Phone</label>
+              <input type="tel" id="cPhone" placeholder="(555) 010-1234">
+            </div>
+            <div class="field" data-field="cTopic">
+              <label for="cTopic">I'm asking about <span class="req">*</span></label>
+              <select id="cTopic">
+                <option value="">Select a topic</option>
+                <option>Admissions & applications</option>
+                <option>Campus tours</option>
+                <option>Tuition & financial aid</option>
+                <option>Academics & programs</option>
+                <option>Something else</option>
+              </select>
+              <span class="error-msg">Please choose a topic.</span>
+            </div>
+            <div class="field full" data-field="cMessage">
+              <label for="cMessage">Message <span class="req">*</span></label>
+              <textarea id="cMessage" placeholder="Tell us a bit about what you'd like to know..."></textarea>
+              <span class="error-msg">Please enter a short message.</span>
+            </div>
+          </div>
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-forest">Send message</button>
+            <span class="form-note">We typically reply within one business day.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" fill="#F5F6EF" stroke="#D4A24C" stroke-width="1.5"/>
+            <path d="M20 10l9 4.5v6c0 6-4 10-9 11.5-5-1.5-9-5.5-9-11.5v-6L20 10z" fill="#D4A24C"/>
+            <path d="M20 15l3 6h-6l3-6z" fill="#1F4B3F"/>
+          </svg>
+          <div class="logo-name">Crestwood Academy<span>Est. 1962</span></div>
+        </div>
+        <p>A K–12 community in Maple Hill, dedicated to small classrooms and big futures since 1962.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter-note">Monthly updates. No spam, unsubscribe anytime.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V9c0-.6.4-1 1-1z" fill="#fff"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="#fff" stroke-width="1.6"/><path d="M10 9l6 3-6 3V9z" fill="#fff"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#about">About us</a>
+        <a href="#academics">Academics</a>
+        <a href="#campus">Campus life</a>
+        <a href="#testimonials">Community</a>
+      </div>
+      <div class="footer-col">
+        <h5>Admissions</h5>
+        <a href="#" onclick="openModal('applyModal'); return false;">Apply now</a>
+        <a href="#" onclick="openModal('tourModal'); return false;">Book a tour</a>
+        <a href="#contact">Tuition & aid</a>
+        <a href="#contact">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <p>142 Maple Hill Road, Crestwood, NY 10502</p>
+        <p>admissions@crestwoodacademy.edu</p>
+        <p>(555) 014-7720</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Crestwood Academy. All rights reserved.</span>
+      <span>Privacy policy · Terms of use</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL: BOOK A CAMPUS TOUR ================= -->
+<div class="modal-overlay" id="tourModal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+    <div class="modal-box-head">
+      <div>
+        <h3 id="tourModalTitle">Book a campus tour</h3>
+        <p>Tours run Tuesday–Friday and take about 45 minutes.</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('tourModal')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form id="tourForm" novalidate>
+      <div class="field-grid">
+        <div class="field" data-field="tName">
+          <label for="tName">Parent / guardian name <span class="req">*</span></label>
+          <input type="text" id="tName" placeholder="Jordan Miles">
+          <span class="error-msg">Please enter your name.</span>
+        </div>
+        <div class="field" data-field="tEmail">
+          <label for="tEmail">Email <span class="req">*</span></label>
+          <input type="email" id="tEmail" placeholder="jordan@email.com">
+          <span class="error-msg">Please enter a valid email.</span>
+        </div>
+        <div class="field" data-field="tPhone">
+          <label for="tPhone">Phone <span class="req">*</span></label>
+          <input type="tel" id="tPhone" placeholder="(555) 010-1234">
+          <span class="error-msg">Please enter a phone number.</span>
+        </div>
+        <div class="field" data-field="tGrade">
+          <label for="tGrade">Grade interested in <span class="req">*</span></label>
+          <select id="tGrade">
+            <option value="">Select a grade</option>
+            <option>Early Years (Pre-K–1)</option>
+            <option>Grades 2–4</option>
+            <option>Grades 5–8 (Middle School)</option>
+            <option>Grades 9–12 (High School)</option>
+          </select>
+          <span class="error-msg">Please select a grade.</span>
+        </div>
+        <div class="field full" data-field="tDate">
+          <label for="tDate">Preferred tour date <span class="req">*</span></label>
+          <input type="date" id="tDate">
+          <span class="error-msg">Please choose a date.</span>
+        </div>
+        <div class="field full" data-field="tNotes">
+          <label for="tNotes">Anything we should know?</label>
+          <textarea id="tNotes" placeholder="Optional — accessibility needs, questions, etc."></textarea>
+        </div>
+      </div>
+      <div class="form-submit-row">
+        <button type="submit" class="btn btn-forest">Request this date</button>
+        <span class="form-note">We'll confirm by email within one business day.</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= MODAL: START APPLICATION ================= -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+    <div class="modal-box-head">
+      <div>
+        <h3 id="applyModalTitle">Start your application</h3>
+        <p>This starts your file — our admissions team will follow up with next steps.</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('applyModal')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form id="applyForm" novalidate>
+      <div class="field-grid">
+        <div class="field" data-field="aStudentName">
+          <label for="aStudentName">Student's full name <span class="req">*</span></label>
+          <input type="text" id="aStudentName" placeholder="Amara Okafor">
+          <span class="error-msg">Please enter the student's name.</span>
+        </div>
+        <div class="field" data-field="aDob">
+          <label for="aDob">Student's date of birth <span class="req">*</span></label>
+          <input type="date" id="aDob">
+          <span class="error-msg">Please enter a date of birth.</span>
+        </div>
+        <div class="field" data-field="aGrade">
+          <label for="aGrade">Applying for grade <span class="req">*</span></label>
+          <select id="aGrade">
+            <option value="">Select a grade</option>
+            <option>Pre-K</option><option>Kindergarten</option>
+            <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option>
+            <option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option>
+            <option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+          </select>
+          <span class="error-msg">Please select a grade.</span>
+        </div>
+        <div class="field" data-field="aStart">
+          <label for="aStart">Preferred start term <span class="req">*</span></label>
+          <select id="aStart">
+            <option value="">Select a term</option>
+            <option>Fall 2026</option>
+            <option>Spring 2027</option>
+            <option>Fall 2027</option>
+          </select>
+          <span class="error-msg">Please select a term.</span>
+        </div>
+        <div class="field" data-field="aParentName">
+          <label for="aParentName">Parent / guardian name <span class="req">*</span></label>
+          <input type="text" id="aParentName" placeholder="Jordan Miles">
+          <span class="error-msg">Please enter your name.</span>
+        </div>
+        <div class="field" data-field="aEmail">
+          <label for="aEmail">Email <span class="req">*</span></label>
+          <input type="email" id="aEmail" placeholder="jordan@email.com">
+          <span class="error-msg">Please enter a valid email.</span>
+        </div>
+        <div class="field full" data-field="aPhone">
+          <label for="aPhone">Phone <span class="req">*</span></label>
+          <input type="tel" id="aPhone" placeholder="(555) 010-1234">
+          <span class="error-msg">Please enter a phone number.</span>
+        </div>
+        <div class="field full" data-field="aNotes">
+          <label for="aNotes">Anything you'd like us to know?</label>
+          <textarea id="aNotes" placeholder="Optional — prior schools, special needs, questions, etc."></textarea>
+        </div>
+      </div>
+      <div class="form-submit-row">
+        <button type="submit" class="btn btn-forest">Submit application</button>
+        <span class="form-note">A $0 inquiry fee — no payment needed to start.</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const closeDrawer = document.getElementById('closeDrawer');
+  const drawer = document.getElementById('mobileDrawer');
+  navToggle.addEventListener('click', ()=> drawer.classList.add('open'));
+  closeDrawer.addEventListener('click', ()=> drawer.classList.remove('open'));
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=> drawer.classList.remove('open')));
+
+  /* ---------------- Toast ---------------- */
+  function showToast(msg){
+    const t = document.createElement('div');
+    t.className = 'site-toast';
+    t.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${msg}</span>`;
+    document.body.appendChild(t);
+    setTimeout(()=> t.remove(), 3500);
+  }
+
+  /* ---------------- Modals ---------------- */
+  function openModal(id){
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const firstField = document.querySelector('#'+id+' input, #'+id+' select');
+    if(firstField) setTimeout(()=>firstField.focus(), 50);
+  }
+  function closeModal(id){
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(ov=>{
+    ov.addEventListener('click', e=>{ if(e.target === ov) closeModal(ov.id); });
+  });
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-overlay.open').forEach(ov=> closeModal(ov.id));
+      drawer.classList.remove('open');
+    }
+  });
+
+  /* ---------------- Validation helpers ---------------- */
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  function validateForm(fields){
+    // fields: array of {id, wrapperSelector, type: 'text'|'email'|'select'|'date'}
+    let valid = true;
+    fields.forEach(f=>{
+      const el = document.getElementById(f.id);
+      const wrapper = el.closest('.field');
+      const value = el.value.trim();
+      let ok = true;
+      if(f.required && !value) ok = false;
+      if(ok && f.type === 'email' && value && !isValidEmail(value)) ok = false;
+      wrapper.classList.toggle('error', !ok);
+      if(!ok) valid = false;
+    });
+    return valid;
+  }
+
+  // clear error state as the person types/selects
+  document.querySelectorAll('.field input, .field select, .field textarea').forEach(el=>{
+    el.addEventListener('input', ()=> el.closest('.field').classList.remove('error'));
+    el.addEventListener('change', ()=> el.closest('.field').classList.remove('error'));
+  });
+
+  /* ---------------- Contact form ---------------- */
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const ok = validateForm([
+      {id:'cName', required:true, type:'text'},
+      {id:'cEmail', required:true, type:'email'},
+      {id:'cTopic', required:true, type:'select'},
+      {id:'cMessage', required:true, type:'text'},
+    ]);
+    if(!ok) return;
+    const name = document.getElementById('cName').value.trim();
+    this.reset();
+    showToast(`Thanks, ${name.split(' ')[0]} — we'll reply within one business day.`);
+  });
+
+  /* ---------------- Tour form ---------------- */
+  document.getElementById('tourForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const ok = validateForm([
+      {id:'tName', required:true, type:'text'},
+      {id:'tEmail', required:true, type:'email'},
+      {id:'tPhone', required:true, type:'text'},
+      {id:'tGrade', required:true, type:'select'},
+      {id:'tDate', required:true, type:'date'},
+    ]);
+    if(!ok) return;
+    const name = document.getElementById('tName').value.trim();
+    const date = document.getElementById('tDate').value;
+    this.reset();
+    closeModal('tourModal');
+    showToast(`Tour requested for ${date || 'your chosen date'} — confirmation coming to your inbox, ${name.split(' ')[0]}.`);
+  });
+
+  /* ---------------- Application form ---------------- */
+  document.getElementById('applyForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const ok = validateForm([
+      {id:'aStudentName', required:true, type:'text'},
+      {id:'aDob', required:true, type:'date'},
+      {id:'aGrade', required:true, type:'select'},
+      {id:'aStart', required:true, type:'select'},
+      {id:'aParentName', required:true, type:'text'},
+      {id:'aEmail', required:true, type:'email'},
+      {id:'aPhone', required:true, type:'text'},
+    ]);
+    if(!ok) return;
+    const studentName = document.getElementById('aStudentName').value.trim();
+    this.reset();
+    closeModal('applyModal');
+    showToast(`Application started for ${studentName} — check your email for next steps.`);
+  });
+
+  /* ---------------- Newsletter form ---------------- */
+  document.getElementById('newsletterForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const emailField = document.getElementById('newsletterEmail');
+    const email = emailField.value.trim();
+    if(!isValidEmail(email)){
+      emailField.style.borderColor = 'var(--brick)';
+      return;
+    }
+    emailField.style.borderColor = '';
+    this.reset();
+    showToast("You're subscribed! Watch your inbox for our next update.");
+  });
+</script>
+</body>
+</html>
